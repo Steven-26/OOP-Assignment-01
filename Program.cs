@@ -56,3 +56,82 @@
 // Validation can be added to prevent invalid values.
 
 #endregion
+
+#region Practical
+
+DeliveryCenter center = new DeliveryCenter();
+
+for (int i = 0; i < 3; i++)
+{
+    Console.WriteLine($"Enter Shipment {i + 1} Data");
+
+    Console.Write("Tracking Code: ");
+    string trackingCode = Console.ReadLine() ?? "";
+
+    Console.Write("Description: ");
+    string description = Console.ReadLine() ?? "";
+
+    Console.Write("Weight: ");
+    double.TryParse(Console.ReadLine(), out double weight);
+
+    Console.Write("Delivery Fee: ");
+    decimal.TryParse(Console.ReadLine(), out decimal deliveryFee);
+
+    Console.Write("City: ");
+    string city = Console.ReadLine() ?? "";
+
+    Console.Write("Street: ");
+    string street = Console.ReadLine() ?? "";
+
+    Console.Write("Building Number: ");
+    int.TryParse(Console.ReadLine(), out int buildingNumber);
+
+    DeliveryAddress address = new DeliveryAddress(
+        city, street, buildingNumber);
+
+    Shipment shipment = new Shipment(
+        trackingCode, description, weight, deliveryFee, address);
+
+    if (center.AddShipment(shipment))
+        Console.WriteLine("Shipment added successfully.");
+
+    Console.WriteLine();
+}
+
+Console.WriteLine("--- All Shipments ---");
+
+for (int i = 0; i < 3; i++)
+{
+    center[i]?.PrintShipment();
+    Console.WriteLine();
+}
+
+Console.Write("Enter a tracking code to search: ");
+string searchCode = Console.ReadLine() ?? "";
+
+Shipment? foundShipment = center[searchCode];
+
+if (foundShipment != null)
+{
+    Console.WriteLine($"Shipment found: {foundShipment.TrackingCode} - {foundShipment.Description}");
+    foundShipment.PrintShipment();
+}
+else
+{
+    Console.WriteLine("Shipment not found.");
+}
+
+Console.WriteLine("\n--- Struct Copy Test ---");
+
+DeliveryAddress originalAddress =
+    new DeliveryAddress("Cairo", "Tahrir Street", 15);
+
+DeliveryAddress copiedAddress = originalAddress;
+
+copiedAddress.Street = "Makram Ebeid Street";
+copiedAddress.BuildingNumber = 20;
+
+Console.WriteLine($"Original Address: {originalAddress.GetFullAddress()}");
+Console.WriteLine($"Copied Address: {copiedAddress.GetFullAddress()}");
+
+#endregion
